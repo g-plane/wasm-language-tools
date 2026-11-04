@@ -10,12 +10,9 @@ The [`format()`] function only accepts parsed syntax tree,
 so you should use the parser to parse source code first.
 
 ```rust
-use wat_formatter::format;
-use wat_syntax::{SyntaxNode, ast::{AstNode, Root}};
-
 let input = "( module )";
 let (root, _) = wat_parser::parse(input);
-assert_eq!("(module)\n", format(&root, &Default::default()));
+assert_eq!("(module)\n", wat_formatter::format(&root, &Default::default()));
 ```
 
 For customizing the formatting behavior, please refer to [`config`].
