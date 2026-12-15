@@ -32,8 +32,8 @@ pub fn check(
                 code: DIAGNOSTIC_CODE,
                 message: format!(
                     "type mismatch in `br_table`: expected {}, found {}",
-                    join_types(ctx.db, expected.iter(), "", ctx.bump),
-                    join_types(ctx.db, received.iter(), "", ctx.bump),
+                    join_types(ctx.db, expected.iter(), ""),
+                    join_types(ctx.db, received.iter(), ""),
                 ),
                 ..Default::default()
             })

@@ -3,7 +3,6 @@ use super::{
     types::{FieldType, Fields, HeapType, OperandType, RefType, StorageType, ValType},
 };
 use crate::{helpers::RenderWithDb, idx::InternIdent};
-use bumpalo::{Bump, collections::String as BumpString};
 use std::fmt::{self, Display, Write};
 use wat_syntax::SyntaxKind;
 
@@ -259,19 +258,14 @@ impl Display for RenderWithDb<'_, &StorageType<'_>> {
     }
 }
 
-pub(crate) fn join_types<'db, 'bump, I>(
-    db: &'db dyn salsa::Database,
-    types: I,
-    prefix: &str,
-    bump: &'bump Bump,
-) -> BumpString<'bump>
+pub(crate) fn join_types<'db, 'bump, I>(db: &'db dyn salsa::Database, types: I, prefix: &str) -> String
 where
     I: IntoIterator<Item = &'db OperandType<'db>>,
     I::IntoIter: ExactSizeIterator,
 {
     let mut types = types.into_iter();
     if let Some(first) = types.next() {
-        let mut bs = BumpString::with_capacity_in(2 + prefix.len() + 5 * types.len(), bump);
+        let mut bs = String::with_capacity(2 + prefix.len() + 5 * types.len());
         bs.push('[');
         let _ = write!(&mut bs, "{prefix}{}", first.render(db));
         types.for_each(|ty| {
@@ -280,6 +274,6 @@ where
         bs.push(']');
         bs
     } else {
-        BumpString::from_str_in("[]", bump)
+        "[]".into()
     }
 }

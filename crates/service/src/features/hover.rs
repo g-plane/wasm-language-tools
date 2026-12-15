@@ -173,16 +173,16 @@ impl LanguageService {
                         let _ = write!(
                             contents,
                             "\n\n```wat\n{} -> {}\n```",
-                            types_analyzer::join_types(self, &sig.params, "", &bump),
-                            types_analyzer::join_types(self, &sig.results, "", &bump),
+                            types_analyzer::join_types(self, &sig.params, ""),
+                            types_analyzer::join_types(self, &sig.results, ""),
                         );
                         let _ = write!(
                             contents,
                             "\n\n---\n\n**Stack before**: `{}`",
                             if let Some([_, types @ ..]) = stack.last_chunk::<8>() {
-                                types_analyzer::join_types(self, types, "... ", &bump)
+                                types_analyzer::join_types(self, types, "... ")
                             } else {
-                                types_analyzer::join_types(self, &stack, "", &bump)
+                                types_analyzer::join_types(self, &stack, "")
                             }
                         );
                     }

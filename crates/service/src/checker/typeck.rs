@@ -251,7 +251,7 @@ fn check_instr<'db, 'bump>(
                         code: DIAGNOSTIC_CODE,
                         message: format!(
                             "missing `then` branch with expected types {}",
-                            join_types(ctx.db, results.iter(), "", ctx.bump)
+                            join_types(ctx.db, results.iter(), "")
                         ),
                         ..Default::default()
                     });
@@ -271,7 +271,7 @@ fn check_instr<'db, 'bump>(
                             code: DIAGNOSTIC_CODE,
                             message: format!(
                                 "missing `else` branch with expected types {}",
-                                join_types(ctx.db, results.iter(), "", ctx.bump)
+                                join_types(ctx.db, results.iter(), "")
                             ),
                             ..Default::default()
                         });
@@ -330,12 +330,11 @@ impl<'db, 'bump> TypeStack<'db, 'bump> {
                 code: DIAGNOSTIC_CODE,
                 message: format!(
                     "expected types {}, found {}",
-                    join_types(self.ctx.db, expected.iter(), "", self.ctx.bump),
+                    join_types(self.ctx.db, expected.iter(), ""),
                     join_types(
                         self.ctx.db,
                         pops.iter(),
                         if self.stack.len() > pops.len() { "... " } else { "" },
-                        self.ctx.bump,
                     ),
                 ),
                 related_information: if related_information.is_empty() {
@@ -388,8 +387,8 @@ impl<'db, 'bump> TypeStack<'db, 'bump> {
                 code: DIAGNOSTIC_CODE,
                 message: format!(
                     "expected types {}, found {}{}",
-                    join_types(self.ctx.db, expected.iter(), "", self.ctx.bump),
-                    join_types(self.ctx.db, self.stack.iter(), "", self.ctx.bump),
+                    join_types(self.ctx.db, expected.iter(), ""),
+                    join_types(self.ctx.db, self.stack.iter(), ""),
                     if let ReportRange::Last(..) = report_range {
                         " at the end"
                     } else {
